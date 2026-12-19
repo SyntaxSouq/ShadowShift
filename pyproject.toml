@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shadowshift"
+version = "2.0.1"
+description = "Scheduled Tor circuit rotation for Linux — for testing your own Tor setup and privacy research, with desktop proxy wiring and systemd integration."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "SyntaxSouq" }]
+keywords = [
+    "tor", "newnym", "circuit-rotation", "privacy", "security",
+    "linux", "proxy", "systemd", "privacy-research",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.4", "pytest>=8", "twine>=5"]
+
+[project.urls]
+Homepage   = "https://github.com/SyntaxSouq/ShadowShift"
+Source     = "https://github.com/SyntaxSouq/ShadowShift"
+Issues     = "https://github.com/SyntaxSouq/ShadowShift/issues"
+Changelog  = "https://github.com/SyntaxSouq/ShadowShift/releases"
+
+[project.scripts]
+shadowshift = "shadowshift.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shadowshift"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"shadowshift.sh" = "shadowshift/data/shadowshift.sh"
+"shadowshift-rotator.sh" = "shadowshift/data/shadowshift-rotator.sh"
+"setup.sh" = "shadowshift/data/setup.sh"
+"shadowshift.service" = "shadowshift/data/shadowshift.service"
+"playwright_example.js" = "shadowshift/data/playwright_example.js"
+"assets" = "shadowshift/data/assets"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/shadowshift",
+    "tests",
+    "shadowshift.sh",
+    "shadowshift-rotator.sh",
+    "setup.sh",
+    "shadowshift.service",
+    "playwright_example.js",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "package.json",
+    "pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]

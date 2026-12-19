@@ -1,0 +1,13 @@
+# Python build / cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Demo asset generation scratch (scripts/make_assets.py)
+.asset-frames/
+uv.lock
