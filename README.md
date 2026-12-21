@@ -31,7 +31,7 @@ dependency-free Python wrapper.
 
 > **Rotation is not unlinkability.** A new exit IP does not change your TLS
 > fingerprint, HTTP headers, cookies or browser fingerprint. Pair ShadowShift
-> with [TraceZero](https://github.com/SyntaxSouq/tracezero) to measure what
+> with [TraceZero](https://github.com/SyntaxSouq/TraceZero) to measure what
 > actually changed — see [Rotation ≠ unlinkability](#rotation--unlinkability).
 
 ## TL;DR
@@ -51,7 +51,7 @@ sudo shadowshift run 15         # request a new circuit every 15 s
 | **Desktop proxy wiring** | Sets the SOCKS proxy (`127.0.0.1:9050`) via `gsettings` (GNOME, Cinnamon, MATE, Xfce) or `kwriteconfig5` (KDE), and reverts it on exit or `shadowshift stop`. |
 | **Exit visibility** | Logs each new exit IP (from `check.torproject.org`) to the terminal and `/var/log/shadowshift.log`. |
 | **Service mode** | Optional `systemd` unit for background rotation. |
-| **Desktop control** | The [ShadowShift GNOME extension](https://github.com/SyntaxSouq/gnome-extensions) shows Tor status and requests a new identity from the top panel. |
+| **Desktop control** | The [ShadowShift GNOME extension](https://github.com/SyntaxSouq/Gnome-Extensions) shows Tor status and requests a new identity from the top panel. |
 
 ## Why it exists
 
@@ -60,7 +60,7 @@ sudo shadowshift run 15         # request a new circuit every 15 s
 | Tor Browser "New Identity" | ❌ manual | n/a (own browser) | ❌ | ❌ |
 | `MaxCircuitDirtiness` in `torrc` | ⚠️ coarse | ❌ | ❌ | ❌ |
 | Ad-hoc `NEWNYM` cron scripts | ✅ | ❌ | ⚠️ | ❌ |
-| **ShadowShift** | ✅ | ✅ | ✅ | ➡️ via [TraceZero](https://github.com/SyntaxSouq/tracezero) |
+| **ShadowShift** | ✅ | ✅ | ✅ | ➡️ via [TraceZero](https://github.com/SyntaxSouq/TraceZero) |
 
 ## Install
 
@@ -141,7 +141,7 @@ sudo shadowshift run 15 &
 tracezero scan --profile tor --persist   # repeat after a few rotations
 ```
 
-[TraceZero](https://github.com/SyntaxSouq/tracezero) correlates those scans and
+[TraceZero](https://github.com/SyntaxSouq/TraceZero) correlates those scans and
 shows a linkability score plus the exact vectors that stayed the same.
 
 ## Privacy & ethics
@@ -167,8 +167,8 @@ ShadowShift is the **Rotate** stage of a small defensive privacy stack —
 | Stage | Project | Role |
 |-------|---------|------|
 | **Rotate** | **ShadowShift** *(this repo)* | Scheduled Tor circuit rotation |
-| Automate | [gnome-extensions](https://github.com/SyntaxSouq/gnome-extensions) · [CommitPrint Action](https://github.com/SyntaxSouq/commitprint) | Desktop control and CI audits |
-| Verify | [TraceZero](https://github.com/SyntaxSouq/tracezero) · [CommitPrint](https://github.com/SyntaxSouq/commitprint) · [Unvoice](https://github.com/SyntaxSouq/unvoice) | Network, git-metadata and writing-style linkability |
+| Automate | [gnome-extensions](https://github.com/SyntaxSouq/Gnome-Extensions) · [CommitPrint Action](https://github.com/SyntaxSouq/CommitPrint) | Desktop control and CI audits |
+| Verify | [TraceZero](https://github.com/SyntaxSouq/TraceZero) · [CommitPrint](https://github.com/SyntaxSouq/CommitPrint) · [Unvoice](https://github.com/SyntaxSouq/Unvoice) | Network, git-metadata and writing-style linkability |
 | Prevent | ClipSentry · TunnelGuard | *Roadmap* |
 
 ## Roadmap
