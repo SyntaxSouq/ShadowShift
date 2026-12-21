@@ -64,22 +64,27 @@ sudo shadowshift run 15         # request a new circuit every 15 s
 
 ## Install
 
-Requirements: Linux (Debian/Ubuntu, Arch, Fedora and derivatives), `sudo`, and
-an internet connection. `setup` installs `tor`, `curl`, `jq`, `xxd` and `nc`.
+**Requirements:** Linux (Debian/Ubuntu, Arch, Fedora and derivatives), `sudo`, and an
+internet connection. The `setup` step installs `tor`, `curl`, `jq`, `xxd` and `nc` for you.
 
-### Option A — PyPI (recommended)
+If the `pipx` command below is not found, install it once (Debian/Ubuntu) and reopen the
+terminal: `sudo apt update && sudo apt install -y pipx && pipx ensurepath`.
+
+### Option A — from PyPI (recommended, easiest)
 
 ```bash
 pipx install shadowshift        # or: uv tool install shadowshift / pip install --user shadowshift
-sudo shadowshift setup
+sudo shadowshift setup          # installs tor and the systemd service
+sudo shadowshift run            # start rotating; Ctrl+C to stop
 ```
 
-The PyPI package is a thin, dependency-free Python wrapper around the shell
-scripts in this repository. A Homebrew tap is not planned (Linux-only tool).
+The PyPI package is a thin, dependency-free Python wrapper around the shell scripts in
+this repository. A Homebrew tap is not planned (Linux-only tool).
 
 ### Option B — from a clone
 
 ```bash
+sudo apt update && sudo apt install -y git   # only if git is missing
 git clone https://github.com/SyntaxSouq/ShadowShift.git
 cd ShadowShift
 sudo ./setup.sh
